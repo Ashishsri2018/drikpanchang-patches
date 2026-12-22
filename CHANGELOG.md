@@ -1,3 +1,9 @@
+## [1.0.1](https://github.com/Ashishsri2018/drikpanchang-patches/compare/v1.0.0...v1.0.1) (2026-12-22)
+
+### 🐛 Bug Fixes
+
+* prevent startup crash from APPLICATION_ID removal and forced consent gate ([a3cef3b](https://github.com/Ashishsri2018/drikpanchang-patches/commit/a3cef3b8e17b128ef3957146bc2ee3f0ac5773bb))
+
 ## 1.0.0 (2026-12-22)
 
 ### ✨ New Features

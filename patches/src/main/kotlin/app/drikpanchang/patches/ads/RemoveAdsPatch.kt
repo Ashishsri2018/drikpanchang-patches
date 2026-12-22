@@ -19,17 +19,10 @@ private val AD_PERMISSIONS = setOf(
     "android.permission.ACCESS_ADSERVICES_ATTRIBUTION",
 )
 
-// UMP consent wrapper: canRequestAds(). Returning false keeps every ad gate
-// (banner, native, SDK init) closed for the whole app.
-internal object ConsentCanRequestAdsFingerprint : Fingerprint(
-    definingClass = "Lyd5;",
-    name = "a",
-    returnType = "Z",
-    parameters = listOf()
-)
-
 // Spawns the thread that initializes the ads SDK. Called only when consent
-// allows ads (DpActivity.onCreate, xq0); patching it is a second lock.
+// allows ads (DpActivity.onCreate, xq0). The UMP consent gate (yd5.a) is
+// intentionally not patched: forcing it false breaks the stock consent
+// callbacks in oe0/xq0 (see known-issues.md).
 internal object AdsSdkInitFingerprint : Fingerprint(
     definingClass = DP_ACTIVITY,
     name = "E",
@@ -128,13 +121,12 @@ internal object RecyclerNativeCoreLoadFingerprint : Fingerprint(
 @Suppress("unused")
 val removeAdsPatch = patch(
     name = "Remove ads",
-    description = "Disables the ads SDK initialization, UMP consent gating and banner, native and interstitial ads; removes ad permissions and the ads APPLICATION_ID metadata.",
+    description = "Disables the ads SDK initialization and banner, native and interstitial ads; removes ad permissions.",
     default = true
 ) {
     compatibleWith(COMPATIBILITY_DRIKPANCHANG)
 
     execute {
-        ConsentCanRequestAdsFingerprint.method.returnEarly(false)
         AdsSdkInitFingerprint.method.returnEarly()
 
         BannerAdLoadFingerprint.method.returnEarly()
@@ -155,9 +147,9 @@ val removeAdsPatch = patch(
                 .filter { it.attribute("android:name").orEmpty() in AD_PERMISSIONS }
                 .forEach { it.remove() }
 
-            manifest.elements("meta-data").toList()
-                .filter { it.attribute("android:name") == "com.google.android.gms.ads.APPLICATION_ID" }
-                .forEach { it.remove() }
+            // The APPLICATION_ID meta-data is intentionally kept: UMP core
+            // (z83) throws when it is missing and consent init runs from
+            // every DpActivity.onCreate (see known-issues.md).
 
             for (tag in listOf("provider", "activity")) {
                 manifest.elements(tag).toList()

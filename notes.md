@@ -57,11 +57,11 @@ java -Xmx4g -cp "$(cat /data/tmp/opencode/drikp/test-repo/cp.txt)" app.drikpanch
   /data/tmp/opencode/drikp/base.apk /data/tmp/opencode/drikp/patched-all.apk \
   /data/tmp/opencode/drikp/work all
 ```
-4. Expected changed-class counts (verify on first run and update this file):
-   - All patches: 9 classes (DpActivity, yd5, xp5, p51, hg1, FirebaseAnalytics, SignatureCheck, LicenseClient, StartupLauncher).
-   - Ads only: 4 classes (DpActivity, yd5, xp5, p51).
+4. Expected changed-class counts (v1.0.1+; verified 2026-12-22):
+   - All patches: 7 classes (DpActivity, xp5, p51, hg1, FirebaseAnalytics, SignatureCheck, LicenseClient).
+   - Ads only: 3 classes (DpActivity, xp5, p51).
    - Telemetry only: 2 classes (hg1, FirebaseAnalytics).
-   - PairIP only: 3 classes (SignatureCheck, LicenseClient, StartupLauncher).
+   - PairIP only: 2 classes (SignatureCheck, LicenseClient).
 5. Delete the harness from the temp repo or copy production files back before shipping. Never commit the harness.
 
 ## Verification commands
@@ -91,13 +91,13 @@ grep -nE 'AdActivity|AppMeasurement|SessionLifecycle|TransportBackend|JobInfoSch
 
 ## Drik Panchang 2.6.7 reverse-engineering facts
 - Ads (Google Mobile Ads "Next-Gen" SDK, `ads_mobile_sdk.*`; no mediation/Facebook):
-  - `Lyd5;->a()Z` is the UMP `canRequestAds()` gate (consent_status in {1,3} or publisher misconfigured). `DpActivity.u()` forwards it; every banner/native load and the SDK-init spawner are gated on it. Patched to always return false.
+  - `Lyd5;->a()Z` is the UMP `canRequestAds()` gate (consent_status in {1,3} or publisher misconfigured). `DpActivity.u()` forwards it; every banner/native load and the SDK-init spawner are gated on it. **Not patched** (v1.0.0 forced it false; reverted in v1.0.1 — see known-issues). Ads stay blocked via the init spawner + loader patches below.
   - `DpActivity.E()V` spawns the thread (`g8` byte 27 → `g8.c()`) that initializes the ads SDK and posts the `mobile-ads-sdk-initialized` event. Called from `DpActivity.onCreate` (gated by `yd5.a()`), `xq0` consent callbacks, and `oe0` consent completion. Patched.
   - Banner: `DpActivity.loadBannerAd(View)V` and `DpActivity.I()V` both funnel into `Lxp5;->c(DpActivity,ViewGroup)V` (checks premium `G()` + consent `u()`, then `xp5.a` continuation). Both `loadBannerAd` and `xp5.c` are patched.
   - Interstitial: `Lxp5;->d()V` loads (`R.string.interstitial_ad_unit_id`); `Lxp5;->f(DpActivity)V` shows. `f` is called from a 100s `Timer` after 5 min away (`DpActivity.onResume` → `hr0` → `g8` byte 28) and from `DpAstrologyActivity`/`DpPanchangActivity`/`DpNaviDrawerActivity` lifecycle paths. Both patched; no app-open/rewarded usage found in app code.
   - Native: `DpActivity.loadNativeAd(View)`, `loadNativeAdWithMediaContent(View)`, `loadLandscapeNativeAdWithMediaContent(View)` and `DpActivity.J(FrameLayout,DpRecyclerViewsAdapter)` are the activity wrappers; they call `Lxp5;->e(View,int,int)` styling then, consent permitting, the core loaders `Lp51;->d(String,Activity,View,int,boolean)` / `Lp51;->e(DpActivity,Lud)`. `Lp51.d` also has a fourth caller (`dn.o(Activity)`); `Lp51.e` also has `DpListAdapter`. All wrappers + both cores patched. `xp5.e` (pure styling) and `p51.g` (bind callback) intentionally untouched.
   - Ad containers (`R.id.layout_admob_unit`, native holders) simply stay empty when loads are suppressed.
-  - Ads manifest edits: remove `com.google.android.gms.permission.AD_ID`, `android.permission.ACCESS_ADSERVICES_{TOPICS,AD_ID,ATTRIBUTION}` (TOPICS absent in 2.6.7; kept in the set for robustness); remove `com.google.android.gms.ads.APPLICATION_ID` metadata (UMP `h15` only logs a warning when it is missing, and SDK init is patched off — see known-issues); disable `com.google.android.libraries.ads.mobile.sdk.common.AdActivity`.
+  - Ads manifest edits: remove `com.google.android.gms.permission.AD_ID`, `android.permission.ACCESS_ADSERVICES_{TOPICS,AD_ID,ATTRIBUTION}` (TOPICS absent in 2.6.7; kept in the set for robustness); disable `com.google.android.libraries.ads.mobile.sdk.common.AdActivity`. The `APPLICATION_ID` metadata is **kept** (UMP `z83` throws when missing; v1.0.0 removed it and the app crashed on launch — see known-issues).
 - Telemetry (Firebase):
   - `Lhg1;` is obfuscated `FirebaseCrashlytics` (`hg1.a()` = `getInstance` equivalent via `fg1.c().b(hg1.class)`; `b(Throwable)` = `recordException`; `c(String,String)` = `setCustomKey`). App call sites chain `hg1.a().c(...)` / `hg1.a().b(e)` without null checks, so `hg1.a()` stays intact and only `b`/`c` are no-oped.
   - `FirebaseAnalytics` has **no `logEvent` method in this build** (R8-stripped; zero app callers — events flow through GMS AppMeasurement instead). `getInstance(Context)` callers (`s51.a`, `lr0`) dereference the result without null checks, so `getInstance` is **not** patched. Only `setCurrentScreen(Activity,String,String)` is no-oped; the real cut is disabling the AppMeasurement manifest components.

@@ -2,6 +2,12 @@
 
 Running log of session changes and achievements. Keep concise; newest entries on top.
 
+## 2026-12-22 (v1.0.1 fix)
+
+- v1.0.0 patched app crashed on launch on device. Likely cause: `APPLICATION_ID` metadata removal — UMP core (`z83`) throws when missing and `g8.c()` reads it; consent init runs in every `DpActivity.onCreate`.
+- v1.0.1 reverts the risky parts to stock behavior: `APPLICATION_ID` kept, UMP gate (`yd5.a`) no longer forced false, `StartupLauncher.launch` no longer patched (VM asset strings-audited: no signature/license refs). Ads/telemetry still removed via the remaining fingerprints.
+- Re-verified smoke test: all=7, ads=3, telemetry=2, pairip=2 changed classes; `APPLICATION_ID` present in patched manifest.
+
 ## 2026-12-22
 
 - Scaffolded `drikpanchang-patches` from `quickedit-patches` for Hindu Calendar - Drik Panchang 2.6.7 (`com.drikp.core`, `versionCode 1419267`, XAPK, minSdk 32).

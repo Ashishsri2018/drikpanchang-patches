@@ -19,20 +19,14 @@ internal object PairIpLicenseCheckFingerprint : Fingerprint(
     parameters = listOf("Landroid/content/Context;")
 )
 
-// Runs the PairIP VM startup program from DpApplication's static initializer.
-// VMRunner.invoke itself is left alone: payload programs implement real
-// receiver logic (widgets, reminders) in VM bytecode.
-internal object PairIpStartupFingerprint : Fingerprint(
-    definingClass = "Lcom/pairip/StartupLauncher;",
-    name = "launch",
-    returnType = "V",
-    parameters = listOf()
-)
-
+// StartupLauncher.launch (PairIP VM startup program) is intentionally not
+// patched: the asset contains no signature/license references and skipping
+// it risks breaking VM initialization (see known-issues.md). VMRunner.invoke
+// is likewise left alone: payload programs implement real receiver logic.
 @Suppress("unused")
 val disablePairIpPatch = patch(
     name = "Disable PairIP checks",
-    description = "Disables PairIP signature verification, Play license checks and the PairIP startup program. Required for the re-signed patched app to start; enable it together with the other patches.",
+    description = "Disables PairIP signature verification and the Play license check entry point. Required for the re-signed patched app to start; enable it together with the other patches.",
     default = true
 ) {
     compatibleWith(COMPATIBILITY_DRIKPANCHANG)
@@ -40,6 +34,5 @@ val disablePairIpPatch = patch(
     execute {
         PairIpSignatureCheckFingerprint.method.returnEarly()
         PairIpLicenseCheckFingerprint.method.returnEarly()
-        PairIpStartupFingerprint.method.returnEarly()
     }
 }

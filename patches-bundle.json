@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-22T02:45:41",
-  "description": "## 1.0.0 (2026-12-22)\n\n### ✨ New Features\n\n* add Drik Panchang 2.6.7 patches for ads, telemetry and PairIP ([1f1b4a0](https://github.com/Ashishsri2018/drikpanchang-patches/commit/1f1b4a048afea322f8a6cdef46593059249dec5d))",
-  "download_url": "https://github.com/Ashishsri2018/drikpanchang-patches/releases/download/v1.0.0/patches-1.0.0.mpp",
+  "created_at": "2026-12-22T02:53:32",
+  "description": "## [1.0.1](https://github.com/Ashishsri2018/drikpanchang-patches/compare/v1.0.0...v1.0.1) (2026-12-22)\n\n### 🐛 Bug Fixes\n\n* prevent startup crash from APPLICATION_ID removal and forced consent gate ([a3cef3b](https://github.com/Ashishsri2018/drikpanchang-patches/commit/a3cef3b8e17b128ef3957146bc2ee3f0ac5773bb))",
+  "download_url": "https://github.com/Ashishsri2018/drikpanchang-patches/releases/download/v1.0.1/patches-1.0.1.mpp",
   "signature_download_url": "",
-  "version": "1.0.0"
+  "version": "1.0.1"
 }

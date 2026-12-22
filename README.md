@@ -25,7 +25,7 @@ Download the **XAPK** for Hindu Calendar - Drik Panchang 2.6.7 (Android 12+, `ar
 ## Patches list
 
 <!-- PATCHES_START -->
-> **[v1.0.0-dev.1](https://github.com/Ashishsri2018/drikpanchang-patches/releases/tag/v1.0.0-dev.1)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**3 patches** across **1 app**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.0.0](https://github.com/Ashishsri2018/drikpanchang-patches/releases/tag/v1.0.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**3 patches** across **1 app**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|

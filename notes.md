@@ -57,11 +57,11 @@ java -Xmx4g -cp "$(cat /data/tmp/opencode/drikp/test-repo/cp.txt)" app.drikpanch
   /data/tmp/opencode/drikp/base.apk /data/tmp/opencode/drikp/patched-all.apk \
   /data/tmp/opencode/drikp/work all
 ```
-4. Expected changed-class counts (v1.0.1+; verified 2026-12-22):
-   - All patches: 7 classes (DpActivity, xp5, p51, hg1, FirebaseAnalytics, SignatureCheck, LicenseClient).
+4. Expected changed-class counts (v1.0.2; verified 2026-12-22):
+   - All patches: 9 classes (DpActivity, xp5, p51, hg1, FirebaseAnalytics, SignatureCheck, LicenseClient, TrialClient, StartupLauncher).
    - Ads only: 3 classes (DpActivity, xp5, p51).
    - Telemetry only: 2 classes (hg1, FirebaseAnalytics).
-   - PairIP only: 2 classes (SignatureCheck, LicenseClient).
+   - PairIP only: 4 classes (SignatureCheck, LicenseClient, TrialClient, StartupLauncher).
 5. Delete the harness from the temp repo or copy production files back before shipping. Never commit the harness.
 
 ## Verification commands

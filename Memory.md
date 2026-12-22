@@ -2,6 +2,12 @@
 
 Running log of session changes and achievements. Keep concise; newest entries on top.
 
+## 2026-12-22 (v1.0.2 fix)
+
+- v1.0.1 patched app still crashed on launch on device. With the startup VM running stock again, the remaining blocker is the PairIP startup program/native integrity enforcement.
+- v1.0.2 re-blocks `StartupLauncher.launch` and adds `verifySignatureMatches`→true plus `LicenseClient.initializeLicenseCheck`/`stopTrial` and `TrialClient.stopTrial` blocks. Ads/telemetry unchanged from v1.0.1.
+- Re-verified smoke test: all=9, ads=3, telemetry=2, pairip=4 changed classes, all `exception=null`. If still crashing, isolate by applying without `Remove telemetry`.
+
 ## 2026-12-22 (v1.0.1 fix)
 
 - v1.0.0 patched app crashed on launch on device. Likely cause: `APPLICATION_ID` metadata removal — UMP core (`z83`) throws when missing and `g8.c()` reads it; consent init runs in every `DpActivity.onCreate`.

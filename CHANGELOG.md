@@ -1,3 +1,9 @@
+## [1.0.2](https://github.com/Ashishsri2018/drikpanchang-patches/compare/v1.0.1...v1.0.2) (2026-12-22)
+
+### 🐛 Bug Fixes
+
+* block PairIP VM startup and license callbacks that kill re-signed builds ([f8ac8fe](https://github.com/Ashishsri2018/drikpanchang-patches/commit/f8ac8fea64c2cc581b56e950be91af1afa04e0ba))
+
 ## [1.0.1](https://github.com/Ashishsri2018/drikpanchang-patches/compare/v1.0.0...v1.0.1) (2026-12-22)
 
 ### 🐛 Bug Fixes

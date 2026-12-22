@@ -1,10 +1,10 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file. If you are not using semantic release, then on every release regenerate this file by running \"./gradlew generatePatchesList\" and commit patches-list.json with patches-bundle.json",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "patches": [
     {
       "name": "Disable PairIP checks",
-      "description": "Disables PairIP signature verification and the Play license check entry point. Required for the re-signed patched app to start; enable it together with the other patches.",
+      "description": "Disables PairIP signature verification, the Play license check entry points and the PairIP startup program. Required for the re-signed patched app to start; enable it together with the other patches.",
       "default": true,
       "category": null,
       "compatiblePackages": [
